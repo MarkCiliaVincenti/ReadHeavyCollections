@@ -178,10 +178,10 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     bool ICollection<T>.IsReadOnly => false;
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.Add(T)"/>
+    /// <inheritdoc cref="HashSet{T}.Add(T)" path="/summary"/>
     /// </summary>
-    /// <param name="item"></param>
-    /// <returns><inheritdoc cref="HashSet{T}.Add(T)"/></returns>
+    /// <param name="item">The item to add to the set.</param>
+    /// <returns><inheritdoc cref="HashSet{T}.Add(T)" path="/returns"/></returns>
     public bool Add(T item)
     {
         lock (_lock)
@@ -219,10 +219,10 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// <inheritdoc cref="FrozenSet{T}.Contains(T)"/>
+    /// <inheritdoc cref="FrozenSet{T}.Contains(T)" path="/summary"/>
     /// </summary>
-    /// <param name="item"></param>
-    /// <returns><inheritdoc cref="FrozenSet{T}.Contains(T)"/></returns>
+    /// <param name="item">The item to locate in the set.</param>
+    /// <returns><inheritdoc cref="FrozenSet{T}.Contains(T)" path="/returns"/></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Contains(T item) => _frozenSet.Contains(item);
 
@@ -234,10 +234,10 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     public void CopyTo(T[] array, int arrayIndex) => _frozenSet.CopyTo(array, arrayIndex);
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.Remove(T)"/>
+    /// <inheritdoc cref="HashSet{T}.Remove(T)" path="/summary"/>
     /// </summary>
-    /// <param name="item"></param>
-    /// <returns><inheritdoc cref="HashSet{T}.Remove(T)"/></returns>
+    /// <param name="item">The item to remove from the set.</param>
+    /// <returns><inheritdoc cref="HashSet{T}.Remove(T)" path="/returns"/></returns>
     public bool Remove(T item)
     {
         bool removed;
@@ -254,9 +254,9 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// <inheritdoc cref="FrozenSet{T}.GetEnumerator"/>
+    /// <inheritdoc cref="FrozenSet{T}.GetEnumerator" path="/summary"/>
     /// </summary>
-    /// <returns><inheritdoc cref="FrozenSet{T}.GetEnumerator"/></returns>
+    /// <returns><inheritdoc cref="FrozenSet{T}.GetEnumerator" path="/returns"/></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerator<T> GetEnumerator() => _frozenSet.GetEnumerator();
 
@@ -307,51 +307,51 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.IsProperSubsetOf(IEnumerable{T})"/>
+    /// <inheritdoc cref="HashSet{T}.IsProperSubsetOf(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
-    /// <returns><inheritdoc cref="HashSet{T}.IsProperSubsetOf(IEnumerable{T})"/></returns>
+    /// <param name="other">The collection to compare with the current set.</param>
+    /// <returns><inheritdoc cref="HashSet{T}.IsProperSubsetOf(IEnumerable{T})" path="/returns"/></returns>
     public bool IsProperSubsetOf(IEnumerable<T> other) => _frozenSet.IsProperSubsetOf(other);
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.IsProperSupersetOf(IEnumerable{T})"/>
+    /// <inheritdoc cref="HashSet{T}.IsProperSupersetOf(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
-    /// <returns><inheritdoc cref="HashSet{T}.IsProperSupersetOf(IEnumerable{T})"/></returns>
+    /// <param name="other">The collection to compare with the current set.</param>
+    /// <returns><inheritdoc cref="HashSet{T}.IsProperSupersetOf(IEnumerable{T})" path="/returns"/></returns>
     public bool IsProperSupersetOf(IEnumerable<T> other) => _frozenSet.IsProperSupersetOf(other);
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.IsSubsetOf(IEnumerable{T})"/>
+    /// <inheritdoc cref="HashSet{T}.IsSubsetOf(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
-    /// <returns><inheritdoc cref="HashSet{T}.IsSubsetOf(IEnumerable{T})"/></returns>
+    /// <param name="other">The collection to compare with the current set.</param>
+    /// <returns><inheritdoc cref="HashSet{T}.IsSubsetOf(IEnumerable{T})" path="/returns"/></returns>
     public bool IsSubsetOf(IEnumerable<T> other) => _frozenSet.IsSubsetOf(other);
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.IsSupersetOf(IEnumerable{T})"/>
+    /// <inheritdoc cref="HashSet{T}.IsSupersetOf(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
-    /// <returns><inheritdoc cref="HashSet{T}.IsSupersetOf(IEnumerable{T})"/></returns>
+    /// <param name="other">The collection to compare with the current set.</param>
+    /// <returns><inheritdoc cref="HashSet{T}.IsSupersetOf(IEnumerable{T})" path="/returns"/></returns>
     public bool IsSupersetOf(IEnumerable<T> other) => _frozenSet.IsSupersetOf(other);
 
     /// <summary>
-    /// <inheritdoc cref="FrozenSet{T}.Overlaps(IEnumerable{T})"/>
+    /// <inheritdoc cref="FrozenSet{T}.Overlaps(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
-    /// <returns><inheritdoc cref="FrozenSet{T}.Overlaps(IEnumerable{T})"/></returns>
+    /// <param name="other">The collection to compare with the current set.</param>
+    /// <returns><inheritdoc cref="FrozenSet{T}.Overlaps(IEnumerable{T})" path="/returns"/></returns>
     public bool Overlaps(IEnumerable<T> other) => _frozenSet.Overlaps(other);
 
     /// <summary>
-    /// <inheritdoc cref="FrozenSet{T}.SetEquals(IEnumerable{T})"/>
+    /// <inheritdoc cref="FrozenSet{T}.SetEquals(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
-    /// <returns><inheritdoc cref="FrozenSet{T}.SetEquals(IEnumerable{T})"/></returns>
+    /// <param name="other">The collection to compare with the current set.</param>
+    /// <returns><inheritdoc cref="FrozenSet{T}.SetEquals(IEnumerable{T})" path="/returns"/></returns>
     public bool SetEquals(IEnumerable<T> other) => _frozenSet.SetEquals(other);
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.SymmetricExceptWith(IEnumerable{T})"/>
+    /// <inheritdoc cref="HashSet{T}.SymmetricExceptWith(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
+    /// <param name="other">The collection to compare with the current set.</param>
     public void SymmetricExceptWith(IEnumerable<T> other)
     {
         lock (_lock)
@@ -362,9 +362,9 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.UnionWith(IEnumerable{T})"/>
+    /// <inheritdoc cref="HashSet{T}.UnionWith(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
+    /// <param name="other">The collection to add to the current set.</param>
     public void UnionWith(IEnumerable<T> other)
     {
         lock (_lock)
@@ -385,10 +385,10 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
 
     #region ISerializable
     /// <summary>
-    /// <inheritdoc />
+    /// <inheritdoc path="/summary"/>
     /// </summary>
-    /// <param name="info"><inheritdoc /></param>
-    /// <param name="context"><inheritdoc /></param>
+    /// <param name="info"><inheritdoc path="/param[@name='info']/node()"/></param>
+    /// <param name="context"><inheritdoc path="/param[@name='context']/node()"/></param>
 #if NET8_0_OR_GREATER
     [Obsolete("This API supports obsolete formatter-based serialization. It should not be called or extended by application code.", DiagnosticId = "SYSLIB0051", UrlFormat = "https://aka.ms/dotnet-warnings/{0}")]
     [EditorBrowsable(EditorBrowsableState.Never)]
@@ -398,9 +398,9 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
 
     #region IDeserializationCallback
     /// <summary>
-    /// <inheritdoc />
+    /// <inheritdoc path="/summary"/>
     /// </summary>
-    /// <param name="sender"><inheritdoc /></param>
+    /// <param name="sender"><inheritdoc path="/param[@name='sender']/node()"/></param>
     public void OnDeserialization(object? sender)
     {
         lock (_lock)

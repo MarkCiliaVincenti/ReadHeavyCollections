@@ -210,9 +210,9 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     /// <summary>
-    /// <inheritdoc cref="Dictionary{TKey, TValue}.EnsureCapacity(int)"/>
+    /// <inheritdoc cref="Dictionary{TKey, TValue}.EnsureCapacity(int)" path="/summary"/>
     /// </summary>
-    /// <param name="capacity"><inheritdoc cref="Dictionary{TKey, TValue}.EnsureCapacity(int)"/></param>
+    /// <param name="capacity"><inheritdoc cref="Dictionary{TKey, TValue}.EnsureCapacity(int)" path="/param[@name='capacity']/node()"/></param>
     /// <returns>The current capacity of the <see cref="ReadHeavyDictionary{TKey, TValue}"/>.</returns>
     /// <exception cref="ArgumentOutOfRangeException">The capacity is less than zero.</exception>
     public int EnsureCapacity(int capacity) => _dictionary.EnsureCapacity(capacity);
@@ -223,9 +223,9 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     public void TrimExcess() => _dictionary.TrimExcess();
 
     /// <summary>
-    /// <inheritdoc cref="Dictionary{TKey, TValue}.TrimExcess(int)"/>
+    /// <inheritdoc cref="Dictionary{TKey, TValue}.TrimExcess(int)" path="/summary"/>
     /// </summary>
-    /// <param name="capacity"><inheritdoc cref="Dictionary{TKey, TValue}.TrimExcess(int)"/></param>
+    /// <param name="capacity"><inheritdoc cref="Dictionary{TKey, TValue}.TrimExcess(int)" path="/param[@name='capacity']/node()"/></param>
     public void TrimExcess(int capacity) => _dictionary.TrimExcess(capacity);
 
 #if NET9_0_OR_GREATER
@@ -245,10 +245,10 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
 #endif
 
     /// <summary>
-    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.GetValueRefOrNullRef(TKey)"/>
+    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.GetValueRefOrNullRef(TKey)" path="/summary"/>
     /// </summary>
-    /// <param name="key"><inheritdoc cref="FrozenDictionary{TKey, TValue}.GetValueRefOrNullRef(TKey)"/></param>
-    /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.GetValueRefOrNullRef(TKey)"/></returns>
+    /// <param name="key"><inheritdoc cref="FrozenDictionary{TKey, TValue}.GetValueRefOrNullRef(TKey)" path="/param[@name='key']/node()"/></param>
+    /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.GetValueRefOrNullRef(TKey)" path="/returns/node()"/></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ref readonly TValue GetValueRefOrNullRef(TKey key) => ref _frozenDictionary.GetValueRefOrNullRef(key);
     #endregion
@@ -337,9 +337,9 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     bool ICollection<KeyValuePair<TKey, TValue>>.Remove(KeyValuePair<TKey, TValue> keyValuePair) => Remove(keyValuePair.Key);
 
     /// <summary>
-    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.GetEnumerator()"/>
+    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.GetEnumerator()" path="/summary"/>
     /// </summary>
-    /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.GetEnumerator()"/></returns>
+    /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.GetEnumerator()" path="/returns/node()"/></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator() => _frozenDictionary.GetEnumerator();
 
@@ -365,19 +365,19 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     /// <summary>
-    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.ContainsKey(TKey)"/>
+    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.ContainsKey(TKey)" path="/summary"/>
     /// </summary>
-    /// <param name="key">The key to check for.</param>
-    /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.ContainsKey(TKey)"/></returns>
+    /// <param name="key"><inheritdoc cref="FrozenDictionary{TKey, TValue}.ContainsKey(TKey)" path="/param[@name='key']/node()"/></param>
+    /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.ContainsKey(TKey)" path="/returns/node()"/></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ContainsKey(TKey key) => _frozenDictionary.ContainsKey(key);
 
     /// <summary>
-    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.TryGetValue(TKey, out TValue)"/>
+    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.TryGetValue(TKey, out TValue)" path="/summary"/>
     /// </summary>
-    /// <param name="key">The key to find.</param>
-    /// <param name="value">The value.</param>
-    /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.TryGetValue(TKey, out TValue)"/></returns>
+    /// <param name="key"><inheritdoc cref="FrozenDictionary{TKey, TValue}.TryGetValue(TKey, out TValue)" path="/param[@name='key']/node()"/></param>
+    /// <param name="value"><inheritdoc cref="FrozenDictionary{TKey, TValue}.TryGetValue(TKey, out TValue)" path="/param[@name='value']/node()"/></param>
+    /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.TryGetValue(TKey, out TValue)" path="/returns/node()"/></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool TryGetValue(TKey key, [MaybeNullWhen(false)] out TValue value) => _frozenDictionary.TryGetValue(key, out value);
     #endregion
@@ -414,10 +414,10 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     /// <summary>
-    /// <inheritdoc />
+    /// <inheritdoc path="/summary"/>
     /// </summary>
-    /// <param name="key"><inheritdoc /></param>
-    /// <returns><inheritdoc /></returns>
+    /// <param name="key"><inheritdoc path="/param[@name='key']/node()"/></param>
+    /// <returns><inheritdoc path="/returns/node()"/></returns>
     /// <exception cref="ArgumentNullException">The key is null.</exception>
     public TValue this[TKey key]
     {
@@ -557,10 +557,10 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
 
     #region ISerializable
     /// <summary>
-    /// <inheritdoc />
+    /// <inheritdoc path="/summary"/>
     /// </summary>
-    /// <param name="info"><inheritdoc /></param>
-    /// <param name="context"><inheritdoc /></param>
+    /// <param name="info"><inheritdoc path="/param[@name='info']/node()"/></param>
+    /// <param name="context"><inheritdoc path="/param[@name='context']/node()"/></param>
 #if NET8_0_OR_GREATER
     [Obsolete("This API supports obsolete formatter-based serialization. It should not be called or extended by application code.", DiagnosticId = "SYSLIB0051", UrlFormat = "https://aka.ms/dotnet-warnings/{0}")]
     [EditorBrowsable(EditorBrowsableState.Never)]
@@ -570,9 +570,9 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
 
     #region IDeserializationCallback
     /// <summary>
-    /// <inheritdoc />
+    /// <inheritdoc path="/summary"/>
     /// </summary>
-    /// <param name="sender"><inheritdoc /></param>
+    /// <param name="sender"><inheritdoc path="/param[@name='sender']/node()"/></param>
     public void OnDeserialization(object? sender)
     {
         lock (_lock)
