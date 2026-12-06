@@ -8,7 +8,7 @@ namespace ReadHeavyCollections;
 /// <summary>
 /// Provides a set of initialization methods for instances of the <see cref="ReadHeavyDictionary{TKey, TValue}"/> class.
 /// </summary>
-public static class ReadHeavyDictionary
+public static class ReadHeavyDictionaryExtensions
 {
     extension<TKey, TValue>(IEnumerable<KeyValuePair<TKey, TValue>> source) where TKey : notnull
     {
