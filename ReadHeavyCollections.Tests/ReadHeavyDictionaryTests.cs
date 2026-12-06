@@ -259,7 +259,8 @@ public class ReadHeavyDictionaryTests
 
         presentRef.Should().Be(42);
 
-        Action action = () => {
+        Action action = () =>
+        {
             ref readonly int missingRef = ref dict.GetValueRefOrNullRef("missing");
             missingRef.Should().Be(null);
         };

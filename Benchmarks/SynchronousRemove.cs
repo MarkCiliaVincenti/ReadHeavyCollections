@@ -1,4 +1,4 @@
-﻿using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Attributes;
 using ReadHeavyCollections;
 using System.Collections.Concurrent;
 
@@ -12,7 +12,7 @@ public class SynchronousRemove
 
     private Dictionary<int, int> _dictionary;
     private ConcurrentDictionary<int, int> _concurrentDictionary;
-    private ReadHeavyDictionary<int, int> _readHeavyDictionary;    
+    private ReadHeavyDictionary<int, int> _readHeavyDictionary;
 
     [GlobalSetup]
     public void Setup()
