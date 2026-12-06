@@ -67,8 +67,10 @@ public class ReadHeavyDictionaryTests
     [Fact]
     public void Add_ShouldInsertItem()
     {
-        var dict = new ReadHeavyDictionary<string, int>();
-        dict.Add("one", 1);
+        var dict = new ReadHeavyDictionary<string, int>
+        {
+            { "one", 1 }
+        };
         dict.Contains(new KeyValuePair<string, int>("one", 1)).Should().BeTrue();
         dict.Keys.Should().Contain("one");
         dict.Values.Should().Contain(1);
@@ -78,8 +80,10 @@ public class ReadHeavyDictionaryTests
     [Fact]
     public void Add_DuplicateKey_ShouldThrow()
     {
-        var dict = new ReadHeavyDictionary<string, int>();
-        dict.Add("k", 1);
+        var dict = new ReadHeavyDictionary<string, int>
+        {
+            { "k", 1 }
+        };
         FluentActions.Invoking(() => dict.Add("k", 2))
             .Should().Throw<ArgumentException>();
     }
@@ -273,8 +277,10 @@ public class ReadHeavyDictionaryTests
     {
         Action action = () =>
         {
-            var dict = new ReadHeavyDictionary<string, int>();
-            dict[null!] = 2;
+            var dict = new ReadHeavyDictionary<string, int>
+            {
+                [null!] = 2
+            };
         };
         action.Should().Throw<ArgumentNullException>();
     }
@@ -316,8 +322,8 @@ public class ReadHeavyDictionaryTests
 #pragma warning restore SYSLIB0050 // Type or member is obsolete
         info.AddValue("Count", 0);
         info.AddValue("Comparer", StringComparer.OrdinalIgnoreCase);
-        info.AddValue("Keys", new string[0]);
-        info.AddValue("Values", new int[0]);
+        info.AddValue("Keys", Array.Empty<string>());
+        info.AddValue("Values", Array.Empty<int>());
         Action action = () => dict.OnDeserialization(info);
         action.Should().NotThrow();
     }
@@ -355,6 +361,7 @@ public class ReadHeavyDictionaryTests
 
             dictionary.Should().BeEquivalentTo(heavyDict);
         }
+
         {
             var source = new List<int>() { 1 };
             var keySelector = new Func<int, string>(i => i.ToString(NumberFormatInfo.InvariantInfo));
@@ -375,8 +382,10 @@ public class ReadHeavyDictionaryTests
     [Fact]
     public void IDictionary_Interface_ShouldBehaveCorrectly()
     {
-        IDictionary dict = new ReadHeavyDictionary<string, int>();
-        dict.Add("foo", 123);
+        IDictionary dict = new ReadHeavyDictionary<string, int>
+        {
+            { "foo", 123 }
+        };
         dict.Contains("foo").Should().BeTrue();
         dict["foo"].Should().Be(123);
         dict.Remove("foo");
@@ -420,7 +429,7 @@ public class ReadHeavyDictionaryTests
     public void TryGetAlternateLookup_ShouldReturnFalse_WhenComparerDoesNotSupportAlternateKey()
     {
         var dict = new ReadHeavyDictionary<string, int>();
-        var result = dict.TryGetAlternateLookup<int>(out var lookup);
+        var result = dict.TryGetAlternateLookup<int>(out var _);
         result.Should().BeFalse();
     }
 #endif
@@ -450,7 +459,7 @@ public class ReadHeavyDictionaryTests
         var items = new List<KeyValuePair<string, int>>();
         foreach (KeyValuePair<string, int> kvp in enumerable)
             items.Add(kvp);
-        items.Should().BeEquivalentTo(new[] { new KeyValuePair<string, int>("a", 1), new KeyValuePair<string, int>("b", 2) });
+        items.Should().BeEquivalentTo([new KeyValuePair<string, int>("a", 1), new KeyValuePair<string, int>("b", 2)]);
     }
 
     [Fact]
@@ -458,8 +467,8 @@ public class ReadHeavyDictionaryTests
     {
         var dict = new ReadHeavyDictionary<string, int> { ["x"] = 10, ["y"] = 20 };
         var roDict = (IReadOnlyDictionary<string, int>)dict;
-        roDict.Keys.Should().BeEquivalentTo(new[] { "x", "y" });
-        roDict.Values.Should().BeEquivalentTo(new[] { 10, 20 });
+        roDict.Keys.Should().BeEquivalentTo(["x", "y"]);
+        roDict.Values.Should().BeEquivalentTo([10, 20]);
     }
 
     [Fact]
@@ -540,8 +549,10 @@ public class ReadHeavyDictionaryTests
     [Fact]
     public void IDictionary_IndexerSet_ShouldSetValueForValidKeyAndValue()
     {
-        IDictionary dict = new ReadHeavyDictionary<string, int>();
-        dict["foo"] = 123;
+        IDictionary dict = new ReadHeavyDictionary<string, int>
+        {
+            ["foo"] = 123
+        };
         dict["foo"].Should().Be(123);
     }
 
@@ -582,8 +593,10 @@ public class ReadHeavyDictionaryTests
     [Fact]
     public void IDictionary_IndexerSet_ShouldAllowNullValueForReferenceType()
     {
-        IDictionary dict = new ReadHeavyDictionary<string, string>();
-        dict["foo"] = null;
+        IDictionary dict = new ReadHeavyDictionary<string, string>
+        {
+            ["foo"] = null
+        };
         dict["foo"].Should().BeNull();
     }
 
@@ -606,7 +619,7 @@ public class ReadHeavyDictionaryTests
     {
         IDictionary dict = new ReadHeavyDictionary<string, int> { { "a", 1 }, { "b", 2 } };
         var keys = dict.Keys;
-        keys.Should().BeEquivalentTo(new[] { "a", "b" });
+        keys.Should().BeEquivalentTo<string[]>(["a", "b"]);
     }
 
     [Fact]
@@ -614,7 +627,7 @@ public class ReadHeavyDictionaryTests
     {
         IDictionary dict = new ReadHeavyDictionary<string, int> { { "a", 1 }, { "b", 2 } };
         var values = dict.Values;
-        values.Should().BeEquivalentTo(new[] { 1, 2 });
+        values.Should().BeEquivalentTo<int[]>([1, 2]);
     }
 
     [Fact]
@@ -630,6 +643,7 @@ public class ReadHeavyDictionaryTests
             else if (enumerator.Current is KeyValuePair<string, int> kvp)
                 items.Add(kvp);
         }
+
         items.Should().Contain(new KeyValuePair<string, int>("a", 1));
         items.Should().Contain(new KeyValuePair<string, int>("b", 2));
         items.Count.Should().Be(2);
@@ -638,23 +652,29 @@ public class ReadHeavyDictionaryTests
     [Fact]
     public void IndexerSet_ShouldAllowNull_ForNullableValueType()
     {
-        var dict = new ReadHeavyDictionary<string, int?>();
-        dict["foo"] = null;
+        var dict = new ReadHeavyDictionary<string, int?>
+        {
+            ["foo"] = null
+        };
         dict["foo"].Should().BeNull();
     }
 
     [Fact]
     public void IndexerSet_ShouldAllowNull_ForReferenceType()
     {
-        var dict = new ReadHeavyDictionary<string, string>();
-        dict["foo"] = null!;
+        var dict = new ReadHeavyDictionary<string, string>
+        {
+            ["foo"] = null!
+        };
         dict["foo"].Should().BeNull();
     }
 
     [Fact]
     public void Updating_Same_Key_Should_Work_Correctly()
     {
+#pragma warning disable IDE0028 // Simplify collection initialization
         var dict = new ReadHeavyDictionary<string, int>();
+#pragma warning restore IDE0028 // Simplify collection initialization
         dict["key"] = 1;
         dict["key"] = 1;
         dict["key"].Should().Be(1);
@@ -664,22 +684,23 @@ public class ReadHeavyDictionaryTests
     [Fact]
     public void Updating_Same_Key_To_Different_Value_Should_Work_Correctly()
     {
+#pragma warning disable IDE0028 // Simplify collection initialization
         var dict = new ReadHeavyDictionary<string, int>();
+#pragma warning restore IDE0028 // Simplify collection initialization
         dict["key"] = 1;
         dict["key"] = 2;
         dict["key"].Should().Be(2);
         dict.Count.Should().Be(1);
     }
 
-    private class MyReadOnlyCollection<TKey, TValue> : IReadOnlyCollection<KeyValuePair<TKey, TValue>>
+    private class MyReadOnlyCollection<TKey, TValue>(IEnumerable<KeyValuePair<TKey, TValue>> items) : IReadOnlyCollection<KeyValuePair<TKey, TValue>>
     {
-        private readonly List<KeyValuePair<TKey, TValue>> _items;
-        public MyReadOnlyCollection(IEnumerable<KeyValuePair<TKey, TValue>> items)
-        {
-            _items = [.. items];
-        }
+        private readonly List<KeyValuePair<TKey, TValue>> _items = [.. items];
+
         public int Count => _items.Count;
+
         public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator() => _items.GetEnumerator();
+
         IEnumerator IEnumerable.GetEnumerator() => _items.GetEnumerator();
     }
 
@@ -687,11 +708,11 @@ public class ReadHeavyDictionaryTests
     public void AddRange_On_MyReadOnlyCollection_Should_Work_Correctly()
     {
         var dict = new ReadHeavyDictionary<string, int>();
-        var readOnlyCollection = new MyReadOnlyCollection<string, int>(new[]
-        {
+        var readOnlyCollection = new MyReadOnlyCollection<string, int>(
+        [
             new KeyValuePair<string, int>("key1", 1),
             new KeyValuePair<string, int>("key2", 2)
-        });
+        ]);
 
         dict.AddRange(readOnlyCollection);
         dict.Count.Should().Be(2);
@@ -701,7 +722,7 @@ public class ReadHeavyDictionaryTests
     public void AddRange_On_Empty_MyReadOnlyCollection_Should_Work_Correctly()
     {
         var dict = new ReadHeavyDictionary<string, int>();
-        var readOnlyCollection = new MyReadOnlyCollection<string, int>(new KeyValuePair<string, int>[] { });
+        var readOnlyCollection = new MyReadOnlyCollection<string, int>([]);
         dict.AddRange(readOnlyCollection);
         dict.Count.Should().Be(0);
     }
@@ -710,7 +731,7 @@ public class ReadHeavyDictionaryTests
     public void AddRange_On_Empty_Collection_Should_Work_Correctly()
     {
         var dict = new ReadHeavyDictionary<string, int>();
-        var collection = new KeyValuePair<string, int>[] { };
+        KeyValuePair<string, int>[] collection = [];
         dict.AddRange(collection);
         dict.Count.Should().Be(0);
     }
@@ -721,8 +742,8 @@ public class ReadHeavyDictionaryTests
         var dict = new ReadHeavyDictionary<string, int>();
         var iEnumerable = new List<KeyValuePair<string, int>>
         {
-            new KeyValuePair<string, int>("key1", 1),
-            new KeyValuePair<string, int>("key2", 2)
+            new("key1", 1),
+            new("key2", 2)
         }.AsEnumerable();
 
         dict.AddRange(iEnumerable);

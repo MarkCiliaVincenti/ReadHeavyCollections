@@ -59,7 +59,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     {
         _isComparerSet = true;
         _comparer = comparer;
-        _dictionary = new(comparer);
+        _dictionary = [with(comparer)];
         _frozenDictionary = _dictionary.ToFrozenDictionary(comparer);
     }
 
@@ -101,67 +101,6 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
     #endregion
 
-    #region PublicExtraMethods
-    /// <summary>
-    /// Adds multiple entries to the <see cref="ReadHeavyDictionary{TKey, TValue}"/> in a more optimal way than multiple <see cref="ReadHeavyDictionary{TKey, TValue}.Add(TKey, TValue)"/> calls.
-    /// </summary>
-    /// <param name="items">A key/value enumerable to add to the dictionary.</param>
-    public void AddRange(IEnumerable<KeyValuePair<TKey, TValue>> items)
-    {
-        lock (_lock)
-        {
-            if (items is ICollection<KeyValuePair<TKey, TValue>> coll)
-            {
-                var count = coll.Count;
-                if (count == 0)
-                {
-                    return;
-                }
-                _dictionary.EnsureCapacity(_dictionary.Count + count);
-            }
-            else if (items is IReadOnlyCollection<KeyValuePair<TKey, TValue>> roColl)
-            {
-                var count = roColl.Count;
-                if (count == 0)
-                {
-                    return;
-                }
-                _dictionary.EnsureCapacity(_dictionary.Count + count);
-            }
-
-            bool addedAny = false;
-            foreach (var item in items)
-            {
-                addedAny = true;
-                _dictionary.Add(item.Key, item.Value);
-            }
-            if (addedAny)
-            {
-                Freeze();
-            }
-        }
-    }
-
-    /// <summary>
-    /// Removes the value with the specified key from the <see cref="ReadHeavyDictionary{TKey, TValue}"/>, and copies the element to the value parameter.
-    /// </summary>
-    /// <param name="key">The key of the item to remove</param>
-    /// <param name="value">The value of the removed parameter.</param>
-    /// <returns>true if the item is succesfully found and removed; otherwise, false.</returns>
-    public bool Remove(TKey key, [MaybeNullWhen(false)] out TValue value)
-    {
-        bool removed;
-        lock (_lock)
-        {
-            removed = _dictionary.Remove(key, out value);
-            if (removed)
-            {
-                Freeze();
-            }
-        }
-        return removed;
-    }
-
 #if NET9_0_OR_GREATER
     /// <summary>
     /// <inheritdoc cref="Dictionary{TKey, TValue}.Capacity"/>
@@ -182,6 +121,72 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
         get => _frozenDictionary.Comparer;
     }
 
+    #region PublicExtraMethods
+    /// <summary>
+    /// Adds multiple entries to the <see cref="ReadHeavyDictionary{TKey, TValue}"/> in a more optimal way than multiple <see cref="ReadHeavyDictionary{TKey, TValue}.Add(TKey, TValue)"/> calls.
+    /// </summary>
+    /// <param name="items">A key/value enumerable to add to the dictionary.</param>
+    public void AddRange(IEnumerable<KeyValuePair<TKey, TValue>> items)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+        lock (_lock)
+        {
+            if (items is ICollection<KeyValuePair<TKey, TValue>> coll)
+            {
+                var count = coll.Count;
+                if (count == 0)
+                {
+                    return;
+                }
+
+                _dictionary.EnsureCapacity(_dictionary.Count + count);
+            }
+            else if (items is IReadOnlyCollection<KeyValuePair<TKey, TValue>> roColl)
+            {
+                var count = roColl.Count;
+                if (count == 0)
+                {
+                    return;
+                }
+
+                _dictionary.EnsureCapacity(_dictionary.Count + count);
+            }
+
+            bool addedAny = false;
+            foreach (var item in items)
+            {
+                addedAny = true;
+                _dictionary.Add(item.Key, item.Value);
+            }
+
+            if (addedAny)
+            {
+                Freeze();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Removes the value with the specified key from the <see cref="ReadHeavyDictionary{TKey, TValue}"/>, and copies the element to the value parameter.
+    /// </summary>
+    /// <param name="key">The key of the item to remove.</param>
+    /// <param name="value">The value of the removed parameter.</param>
+    /// <returns>true if the item is succesfully found and removed; otherwise, false.</returns>
+    public bool Remove(TKey key, [MaybeNullWhen(false)] out TValue value)
+    {
+        bool removed;
+        lock (_lock)
+        {
+            removed = _dictionary.Remove(key, out value);
+            if (removed)
+            {
+                Freeze();
+            }
+        }
+
+        return removed;
+    }
+
     /// <summary>
     /// Determines whether the <see cref="ReadHeavyDictionary{TKey, TValue}"/> contains a specific value.
     /// </summary>
@@ -195,6 +200,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
             if (comparer.Equals(v, value))
                 return true;
         }
+
         return false;
     }
 
@@ -318,6 +324,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
                 Freeze();
                 return true;
             }
+
             return false;
         }
     }

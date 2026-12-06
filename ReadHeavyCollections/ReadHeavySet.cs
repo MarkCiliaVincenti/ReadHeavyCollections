@@ -57,7 +57,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     {
         _isComparerSet = true;
         _comparer = comparer;
-        _hashSet = new(comparer);
+        _hashSet = [with(comparer)];
         _frozenSet = _hashSet.ToFrozenSet(comparer);
     }
 
@@ -186,6 +186,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
                 Freeze();
                 return true;
             }
+
             return false;
         }
     }
@@ -243,6 +244,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
                 Freeze();
             }
         }
+
         return removed;
     }
 
@@ -269,6 +271,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
                 Freeze();
             }
         }
+
         return added;
     }
 

@@ -20,7 +20,7 @@ max_line_length = off
 indent_size = 2
 
 # XML indentation
-[*.{csproj,xml}]
+[*.{csproj,xml,props,targets,json}]
 indent_size = 2
 
 ###############################
@@ -468,9 +468,6 @@ dotnet_diagnostic.SA1601.severity = none
 # disable warning SA1602: Enumeration items should be documented
 dotnet_diagnostic.SA1602.severity = none
 
-# disable warning SA1633: The file header is missing or not located at the top of the file
-dotnet_diagnostic.SA1633.severity = none
-
 # disable warning CA1054: Change the type of parameter url from string to System.Uri
 dotnet_diagnostic.CA1054.severity = none
 
@@ -504,7 +501,6 @@ dotnet_diagnostic.RS0030.severity = error
 # disable warning IDISP001: Dispose created
 dotnet_diagnostic.IDISP001.severity = suggestion
 
-# TODO: Enable when false positives are fixed
 # disable warning IDISP003: Dispose previous before re-assigning
 dotnet_diagnostic.IDISP003.severity = suggestion
 
@@ -517,7 +513,10 @@ dotnet_diagnostic.IDISP007.severity = suggestion
 # disable warning IDISP008: Don't assign member with injected and created disposables
 dotnet_diagnostic.IDISP008.severity = suggestion
 
-[tests/**.{cs,vb}]
+[**/*Tests/**/*.cs]
+dotnet_style_prefer_collection_expression = when_types_loosely_match
+dotnet_diagnostic.IDE0300.severity = warning
+
 # disable warning SA0001: XML comment analysis is disabled due to project configuration
 dotnet_diagnostic.SA0001.severity = none
 
