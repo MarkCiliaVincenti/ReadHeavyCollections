@@ -210,7 +210,9 @@ public class ReadHeavyDictionaryTests
     {
         var dict = new ReadHeavyDictionary<int, string>();
         for (int i = 0; i < 1000; i++)
+        {
             dict[i] = i.ToString(NumberFormatInfo.InvariantInfo);
+        }
 
         Parallel.For(0, 1000, i =>
         {
@@ -349,7 +351,6 @@ public class ReadHeavyDictionaryTests
         };
         var newDict2 = dict2.ToReadHeavyDictionary(StringComparer.OrdinalIgnoreCase);
         newDict2.Should().BeEquivalentTo(dict2);
-
         {
             var source = new List<int>() { 1 };
             var keySelector = new Func<int, string>(i => i.ToString(NumberFormatInfo.InvariantInfo));
@@ -423,7 +424,10 @@ public class ReadHeavyDictionaryTests
         var dict = new ReadHeavyDictionary<string, int> { ["a"] = 1, ["b"] = 2 };
         var keys = new List<string>();
         foreach (var kvp in dict)
+        {
             keys.Add(kvp.Key);
+        }
+
         keys.Should().BeEquivalentTo(["a", "b"]);
     }
 
@@ -461,7 +465,10 @@ public class ReadHeavyDictionaryTests
         var enumerable = (IEnumerable)dict;
         var items = new List<KeyValuePair<string, int>>();
         foreach (KeyValuePair<string, int> kvp in enumerable)
+        {
             items.Add(kvp);
+        }
+
         items.Should().BeEquivalentTo([new KeyValuePair<string, int>("a", 1), new KeyValuePair<string, int>("b", 2)]);
     }
 
@@ -545,7 +552,7 @@ public class ReadHeavyDictionaryTests
     public void IDictionary_IndexerGet_ShouldThrowForNullKey()
     {
         IDictionary dict = new ReadHeavyDictionary<string, int> { { "foo", 42 } };
-        Action act = () => { var _ = dict[null!]; };
+        Action act = () => { _ = dict[null!]; };
         act.Should().Throw<ArgumentNullException>();
     }
 
@@ -642,9 +649,13 @@ public class ReadHeavyDictionaryTests
         while (enumerator.MoveNext())
         {
             if (enumerator.Current is DictionaryEntry de)
+            {
                 items.Add(new KeyValuePair<string, int>((string)de.Key, (int)de.Value!));
+            }
             else if (enumerator.Current is KeyValuePair<string, int> kvp)
+            {
                 items.Add(kvp);
+            }
         }
 
         items.Should().Contain(new KeyValuePair<string, int>("a", 1));
@@ -696,17 +707,6 @@ public class ReadHeavyDictionaryTests
         dict.Count.Should().Be(1);
     }
 
-    private class MyReadOnlyCollection<TKey, TValue>(IEnumerable<KeyValuePair<TKey, TValue>> items) : IReadOnlyCollection<KeyValuePair<TKey, TValue>>
-    {
-        private readonly List<KeyValuePair<TKey, TValue>> _items = [.. items];
-
-        public int Count => _items.Count;
-
-        public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator() => _items.GetEnumerator();
-
-        IEnumerator IEnumerable.GetEnumerator() => _items.GetEnumerator();
-    }
-
     [Fact]
     public void AddRange_On_MyReadOnlyCollection_Should_Work_Correctly()
     {
@@ -751,5 +751,16 @@ public class ReadHeavyDictionaryTests
 
         dict.AddRange(iEnumerable);
         dict.Count.Should().Be(2);
+    }
+
+    private class MyReadOnlyCollection<TKey, TValue>(IEnumerable<KeyValuePair<TKey, TValue>> items) : IReadOnlyCollection<KeyValuePair<TKey, TValue>>
+    {
+        private readonly List<KeyValuePair<TKey, TValue>> _items = [.. items];
+
+        public int Count => _items.Count;
+
+        public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator() => _items.GetEnumerator();
+
+        IEnumerator IEnumerable.GetEnumerator() => _items.GetEnumerator();
     }
 }

@@ -25,12 +25,13 @@ namespace ReadHeavyCollections;
 public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerable, IReadOnlyCollection<T>, ISet<T>, ICollection, IReadOnlySet<T>, ISerializable, IDeserializationCallback
 {
     private readonly Lock _lock = new();
-    private FrozenSet<T> _frozenSet;
     private readonly HashSet<T> _hashSet;
     private readonly bool _isComparerSet;
     private readonly IEqualityComparer<T>? _comparer;
+    private FrozenSet<T> _frozenSet;
 
     #region Constructors
+
     /// <summary>
     /// Initializes a new instance of the <see cref="ReadHeavySet{T}"/> class.
     /// The set is empty.
@@ -105,6 +106,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     #endregion
 
     #region PublicExtraMethods
+
     /// <summary>
     /// Adds multiple entries to the <see cref="ReadHeavySet{T}"/> in a more optimal way than multiple <see cref="ReadHeavySet{T}.Add(T)"/> calls.
     /// </summary>
@@ -166,6 +168,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     #endregion
 
     #region ICollection<T>
+
     /// <summary>
     /// <inheritdoc cref="FrozenSet{T}.Count"/>
     /// </summary>
@@ -384,6 +387,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     #endregion
 
     #region ISerializable
+
     /// <summary>
     /// <inheritdoc path="/summary"/>
     /// </summary>
@@ -397,6 +401,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     #endregion
 
     #region IDeserializationCallback
+
     /// <summary>
     /// <inheritdoc path="/summary"/>
     /// </summary>

@@ -1,9 +1,9 @@
 // Copyright (c) All contributors. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Collections.Concurrent;
 using BenchmarkDotNet.Attributes;
 using ReadHeavyCollections;
-using System.Collections.Concurrent;
 
 namespace Benchmarks;
 
@@ -11,7 +11,11 @@ namespace Benchmarks;
 public class SynchronousWrite
 {
     [Params(10, 100, 1000, 10000, 100000)]
+#pragma warning disable SA1401 // Fields should be private
+#pragma warning disable IDE1006 // Naming rule violation: Missing prefix: '_'
     public int Size;
+#pragma warning restore IDE1006 // Naming rule violation: Missing prefix: '_'
+#pragma warning restore SA1401 // Fields should be private
 
     private Dictionary<int, int> _dictionary;
     private ConcurrentDictionary<int, int> _concurrentDictionary;
@@ -34,7 +38,7 @@ public class SynchronousWrite
 
         _dictionary = uniqueKeys.Select((key, idx) => (key, idx)).ToDictionary(e => e.key, e => e.idx);
         _concurrentDictionary = new(_dictionary);
-        _readHeavyDictionary = new(_dictionary);
+        _readHeavyDictionary = [with(_dictionary)];
     }
 
     [IterationCleanup]

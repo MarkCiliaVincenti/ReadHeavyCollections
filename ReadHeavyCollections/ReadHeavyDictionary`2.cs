@@ -27,12 +27,13 @@ namespace ReadHeavyCollections;
 public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable, IDictionary<TKey, TValue>, IReadOnlyCollection<KeyValuePair<TKey, TValue>>, IReadOnlyDictionary<TKey, TValue>, ICollection, IDictionary, ISerializable, IDeserializationCallback where TKey : notnull
 {
     private readonly Lock _lock = new();
-    private FrozenDictionary<TKey, TValue> _frozenDictionary;
     private readonly Dictionary<TKey, TValue> _dictionary;
     private readonly bool _isComparerSet;
     private readonly IEqualityComparer<TKey>? _comparer;
+    private FrozenDictionary<TKey, TValue> _frozenDictionary;
 
     #region Constructors
+
     /// <summary>
     /// Initializes a new instance of the <see cref="ReadHeavyDictionary{TKey, TValue}"/> class.
     /// The dictionary is empty.
@@ -127,6 +128,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     #region PublicExtraMethods
+
     /// <summary>
     /// Adds multiple entries to the <see cref="ReadHeavyDictionary{TKey, TValue}"/> in a more optimal way than multiple <see cref="ReadHeavyDictionary{TKey, TValue}.Add(TKey, TValue)"/> calls.
     /// </summary>
@@ -203,7 +205,9 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
         foreach (var v in _frozenDictionary.Values)
         {
             if (comparer.Equals(v, value))
+            {
                 return true;
+            }
         }
 
         return false;
@@ -268,6 +272,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     #endregion
 
     #region ICollection<KeyValuePair<TKey, TValue>>
+
     /// <summary>
     /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.Count"/>
     /// </summary>
@@ -334,7 +339,12 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
         }
     }
 
-    bool ICollection<KeyValuePair<TKey, TValue>>.Remove(KeyValuePair<TKey, TValue> keyValuePair) => Remove(keyValuePair.Key);
+    /// <summary>
+    /// Removes the element with the specified key from the <see cref="ReadHeavyDictionary{TKey, TValue}"/>.
+    /// </summary>
+    /// <param name="item">The key/value pair to remove.</param>
+    /// <returns>true if the element is successfully removed; otherwise, false.</returns>
+    bool ICollection<KeyValuePair<TKey, TValue>>.Remove(KeyValuePair<TKey, TValue> item) => Remove(item.Key);
 
     /// <summary>
     /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.GetEnumerator()" path="/summary"/>
@@ -348,6 +358,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     #endregion
 
     #region IDictionary<TKey, TValue>
+
     /// <summary>
     /// <inheritdoc cref="Dictionary{TKey, TValue}.Add(TKey, TValue)"/>
     /// </summary>
@@ -383,6 +394,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     #endregion
 
     #region IReadOnlyDictionary<TKey, TValue>
+
     /// <summary>
     /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.Keys"/>
     /// </summary>
@@ -422,7 +434,11 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     public TValue this[TKey key]
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _frozenDictionary[key];
+        get
+        {
+            return _frozenDictionary[key];
+        }
+
         set
         {
             ArgumentNullException.ThrowIfNull(key);
@@ -485,6 +501,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
 
             return null;
         }
+
         set
         {
             ArgumentNullException.ThrowIfNull(key);
@@ -556,6 +573,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     #endregion
 
     #region ISerializable
+
     /// <summary>
     /// <inheritdoc path="/summary"/>
     /// </summary>
@@ -569,6 +587,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     #endregion
 
     #region IDeserializationCallback
+
     /// <summary>
     /// <inheritdoc path="/summary"/>
     /// </summary>

@@ -13,7 +13,11 @@ namespace Benchmarks;
 public class SynchronousReadsStrings
 {
     [Params(10, 100, 1000, 10000, 100_000, 1_000_000)]
+#pragma warning disable SA1401 // Fields should be private
+#pragma warning disable IDE1006 // Naming rule violation: Missing prefix: '_'
     public int Size;
+#pragma warning restore IDE1006 // Naming rule violation: Missing prefix: '_'
+#pragma warning restore SA1401 // Fields should be private
 
     private string[] _keys;
 
@@ -21,7 +25,6 @@ public class SynchronousReadsStrings
     private ConcurrentDictionary<string, string> _concurrentDictionary;
     private FrozenDictionary<string, string> _frozenDictionary;
     private ReadHeavyDictionary<string, string> _readHeavyDictionary;
-
 
     [GlobalSetup]
     public void Setup()
@@ -43,7 +46,7 @@ public class SynchronousReadsStrings
         _dictionary = uniqueKeys.Select((key, idx) => (key, idx)).ToDictionary(e => e.key, e => e.idx.ToString(NumberFormatInfo.InvariantInfo));
         _concurrentDictionary = new(_dictionary);
         _frozenDictionary = _dictionary.ToFrozenDictionary();
-        _readHeavyDictionary = new(_dictionary);
+        _readHeavyDictionary = [with(_dictionary)];
 
         _keys = [.. uniqueKeys];
     }

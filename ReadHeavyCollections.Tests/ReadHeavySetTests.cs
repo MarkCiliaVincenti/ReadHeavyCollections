@@ -56,7 +56,10 @@ public class ReadHeavySetTests
     public void Enumerator_ShouldIterateOverSnapshot()
     {
         var set = new ReadHeavySet<int>();
-        for (int i = 0; i < 5; i++) set.Add(i);
+        for (int i = 0; i < 5; i++)
+        {
+            set.Add(i);
+        }
 
         var snapshot = set.ToList();
         snapshot.Should().BeEquivalentTo([0, 1, 2, 3, 4]);
@@ -204,7 +207,10 @@ public class ReadHeavySetTests
         var enumerator = set.GetEnumerator();
         var items = new List<int>();
         while (enumerator.MoveNext())
+        {
             items.Add(enumerator.Current);
+        }
+
         items.Should().BeEquivalentTo([1, 2]);
     }
 
@@ -312,17 +318,6 @@ public class ReadHeavySetTests
         array.Should().HaveCount(2);
     }
 
-    private class MyReadOnlyCollection<T>(IEnumerable<T> items) : IReadOnlyCollection<T>
-    {
-        private readonly List<T> _items = [.. items];
-
-        public int Count => _items.Count;
-
-        public IEnumerator<T> GetEnumerator() => _items.GetEnumerator();
-
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
-    }
-
     [Fact]
     public void AddRange_On_ReadOnlyCollection_Should_Work_Correctly()
     {
@@ -352,5 +347,16 @@ public class ReadHeavySetTests
         var collection = Array.Empty<int>();
         set.AddRange(collection);
         set.Count.Should().Be(0);
+    }
+
+    private class MyReadOnlyCollection<T>(IEnumerable<T> items) : IReadOnlyCollection<T>
+    {
+        private readonly List<T> _items = [.. items];
+
+        public int Count => _items.Count;
+
+        public IEnumerator<T> GetEnumerator() => _items.GetEnumerator();
+
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
     }
 }
