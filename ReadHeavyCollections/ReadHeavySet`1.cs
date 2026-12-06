@@ -29,7 +29,8 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
 
     #region Constructors
     /// <summary>
-    /// Creates an empty <see cref="ReadHeavySet{T}"/>.
+    /// Initializes a new instance of the <see cref="ReadHeavySet{T}"/> class.
+    /// The set is empty.
     /// </summary>
     public ReadHeavySet()
     {
@@ -39,7 +40,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// Creates a <see cref="ReadHeavySet{T}"/> with the specified input sequence.
+    /// Initializes a new instance of the <see cref="ReadHeavySet{T}"/> class with the specified input sequence.
     /// </summary>
     /// <param name="collection">An input sequence.</param>
     public ReadHeavySet(IEnumerable<T> collection)
@@ -50,7 +51,8 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// Creates an empty <see cref="ReadHeavySet{T}"/> with the provided comparer.
+    /// Initializes a new instance of the <see cref="ReadHeavySet{T}"/> class with the provided comparer.
+    /// The set is empty.
     /// </summary>
     /// <param name="comparer">The comparer.</param>
     public ReadHeavySet(IEqualityComparer<T> comparer)
@@ -62,7 +64,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// Creates a <see cref="ReadHeavySet{T}"/> from the provided set.
+    /// Initializes a new instance of the <see cref="ReadHeavySet{T}"/> class from the provided set.
     /// </summary>
     /// <param name="set">The set.</param>
     public ReadHeavySet(ISet<T> set)
@@ -73,7 +75,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// Creates a <see cref="ReadHeavySet{T}"/> with the specified input sequence and provided comparer.
+    /// Initializes a new instance of the <see cref="ReadHeavySet{T}"/> class with the specified input sequence and provided comparer.
     /// </summary>
     /// <param name="collection">An input sequence.</param>
     /// <param name="comparer">The comparer.</param>
@@ -86,7 +88,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// Creates a <see cref="ReadHeavySet{T}"/> from the provided set and comparer.
+    /// Initializes a new instance of the <see cref="ReadHeavySet{T}"/> class from the provided set and comparer.
     /// </summary>
     /// <param name="set">The input sequence.</param>
     /// <param name="comparer">The comparer.</param>

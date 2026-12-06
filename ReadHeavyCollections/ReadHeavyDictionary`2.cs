@@ -31,7 +31,8 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
 
     #region Constructors
     /// <summary>
-    /// Creates an empty <see cref="ReadHeavyDictionary{TKey, TValue}"/>.
+    /// Initializes a new instance of the <see cref="ReadHeavyDictionary{TKey, TValue}"/> class.
+    /// The dictionary is empty.
     /// </summary>
     public ReadHeavyDictionary()
     {
@@ -41,7 +42,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     /// <summary>
-    /// Creates a <see cref="ReadHeavyDictionary{TKey, TValue}"/> with the specified key/value pairs.
+    /// Initializes a new instance of the <see cref="ReadHeavyDictionary{TKey, TValue}"/> class with the specified key/value pairs.
     /// </summary>
     /// <param name="collection">A collection of key/value pairs.</param>
     public ReadHeavyDictionary(IEnumerable<KeyValuePair<TKey, TValue>> collection)
@@ -52,7 +53,8 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     /// <summary>
-    /// Creates an empty <see cref="ReadHeavyDictionary{TKey, TValue}"/> with the provided comparer.
+    /// Initializes a new instance of the <see cref="ReadHeavyDictionary{TKey, TValue}"/> class with the provided comparer.
+    /// The dictionary is empty.
     /// </summary>
     /// <param name="comparer">The comparer.</param>
     public ReadHeavyDictionary(IEqualityComparer<TKey> comparer)
@@ -64,7 +66,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     /// <summary>
-    /// Creates a <see cref="ReadHeavyDictionary{TKey, TValue}"/> from the provided dictionary.
+    /// Initializes a new instance of the <see cref="ReadHeavyDictionary{TKey, TValue}"/> class from the provided dictionary.
     /// </summary>
     /// <param name="dictionary">The dictionary.</param>
     public ReadHeavyDictionary(IDictionary<TKey, TValue> dictionary)
@@ -75,7 +77,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     /// <summary>
-    /// Creates a <see cref="ReadHeavyDictionary{TKey, TValue}"/> with the specified key/value pairs and provided comparer.
+    /// Initializes a new instance of the <see cref="ReadHeavyDictionary{TKey, TValue}"/> class with the specified key/value pairs and provided comparer.
     /// </summary>
     /// <param name="collection">A collection of key/value pairs.</param>
     /// <param name="comparer">The comparer.</param>
@@ -88,7 +90,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     /// <summary>
-    /// Creates a <see cref="ReadHeavyDictionary{TKey, TValue}"/> from the provided dictionary and comparer.
+    /// Initializes a new instance of the <see cref="ReadHeavyDictionary{TKey, TValue}"/> class from the provided dictionary and comparer.
     /// </summary>
     /// <param name="dictionary">The dictionary.</param>
     /// <param name="comparer">The comparer.</param>
