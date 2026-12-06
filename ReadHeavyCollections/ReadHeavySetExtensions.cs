@@ -6,7 +6,9 @@ namespace ReadHeavyCollections;
 /// <summary>
 /// Provides a set of initialization methods for instances of the <see cref="ReadHeavySet{T}"/> class.
 /// </summary>
-public static class ReadHeavySetExtensions
+#pragma warning disable SA1649 // File name should match first type name
+public static class ReadHeavySet
+#pragma warning restore SA1649 // File name should match first type name
 {
     /// <summary>Creates a <see cref="ReadHeavySet{T}"/> with the specified values.</summary>
     /// <param name="source">The values to use to populate the set.</param>
