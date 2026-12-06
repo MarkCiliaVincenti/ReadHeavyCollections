@@ -15,7 +15,8 @@ namespace ReadHeavyCollections;
 public static class ReadHeavyDictionary
 #pragma warning restore SA1649 // File name should match first type name
 {
-    extension<TKey, TValue>(IEnumerable<KeyValuePair<TKey, TValue>> source) where TKey : notnull
+    extension<TKey, TValue>(IEnumerable<KeyValuePair<TKey, TValue>> source)
+        where TKey : notnull
     {
         /// <summary>Creates a <see cref="ReadHeavyDictionary{TKey, TValue}"/> with the specified key/value pairs.</summary>
         /// <param name="comparer">The comparer implementation to use to compare keys for equality. If null, <see cref="EqualityComparer{TKey}.Default"/> is used.</param>

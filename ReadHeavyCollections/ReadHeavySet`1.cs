@@ -30,8 +30,6 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     private readonly IEqualityComparer<T>? _comparer;
     private FrozenSet<T> _frozenSet;
 
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the <see cref="ReadHeavySet{T}"/> class.
     /// The set is empty.
@@ -103,9 +101,21 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
         _hashSet = set.ToHashSet(comparer);
         _frozenSet = _hashSet.ToFrozenSet(comparer);
     }
-    #endregion
 
-    #region PublicExtraMethods
+    /// <summary>
+    /// <inheritdoc cref="FrozenSet{T}.Count"/>
+    /// </summary>
+    public int Count
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _frozenSet.Count;
+    }
+
+    bool ICollection<T>.IsReadOnly => false;
+
+    bool ICollection.IsSynchronized => true;
+
+    object ICollection.SyncRoot => this;
 
     /// <summary>
     /// Adds multiple entries to the <see cref="ReadHeavySet{T}"/> in a more optimal way than multiple <see cref="ReadHeavySet{T}.Add(T)"/> calls.
@@ -153,9 +163,6 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
             }
         }
     }
-    #endregion
-
-    #region HelperMethods
 
     private void Freeze()
     {
@@ -165,20 +172,6 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
 
         Volatile.Write(ref _frozenSet, frozen);
     }
-    #endregion
-
-    #region ICollection<T>
-
-    /// <summary>
-    /// <inheritdoc cref="FrozenSet{T}.Count"/>
-    /// </summary>
-    public int Count
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _frozenSet.Count;
-    }
-
-    bool ICollection<T>.IsReadOnly => false;
 
     /// <summary>
     /// <inheritdoc cref="HashSet{T}.Add(T)" path="/summary"/>
@@ -265,9 +258,7 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     IEnumerator IEnumerable.GetEnumerator() => _frozenSet.GetEnumerator();
-    #endregion
 
-    #region ISet<T>
     bool ISet<T>.Add(T item)
     {
         bool added;
@@ -376,17 +367,8 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
             Freeze();
         }
     }
-    #endregion
-
-    #region ICollection
-    bool ICollection.IsSynchronized => true;
-
-    object ICollection.SyncRoot => this;
 
     void ICollection.CopyTo(Array array, int index) => ((ICollection)_frozenSet).CopyTo(array, index);
-    #endregion
-
-    #region ISerializable
 
     /// <summary>
     /// <inheritdoc path="/summary"/>
@@ -398,9 +380,6 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     [EditorBrowsable(EditorBrowsableState.Never)]
 #endif
     public void GetObjectData(SerializationInfo info, StreamingContext context) => _hashSet.GetObjectData(info, context);
-    #endregion
-
-    #region IDeserializationCallback
 
     /// <summary>
     /// <inheritdoc path="/summary"/>
@@ -414,5 +393,4 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
             Freeze();
         }
     }
-    #endregion
 }

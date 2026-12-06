@@ -24,15 +24,14 @@ namespace ReadHeavyCollections;
 /// <typeparam name="TValue">The type for the values.</typeparam>
 [DebuggerDisplay("Count = {Count}")]
 [Serializable]
-public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable, IDictionary<TKey, TValue>, IReadOnlyCollection<KeyValuePair<TKey, TValue>>, IReadOnlyDictionary<TKey, TValue>, ICollection, IDictionary, ISerializable, IDeserializationCallback where TKey : notnull
+public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable, IDictionary<TKey, TValue>, IReadOnlyCollection<KeyValuePair<TKey, TValue>>, IReadOnlyDictionary<TKey, TValue>, ICollection, IDictionary, ISerializable, IDeserializationCallback
+    where TKey : notnull
 {
     private readonly Lock _lock = new();
     private readonly Dictionary<TKey, TValue> _dictionary;
     private readonly bool _isComparerSet;
     private readonly IEqualityComparer<TKey>? _comparer;
     private FrozenDictionary<TKey, TValue> _frozenDictionary;
-
-    #region Constructors
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ReadHeavyDictionary{TKey, TValue}"/> class.
@@ -105,7 +104,6 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
         _dictionary = dictionary.ToDictionary(x => x.Key, x => x.Value, comparer);
         _frozenDictionary = _dictionary.ToFrozenDictionary(comparer);
     }
-    #endregion
 
 #if NET9_0_OR_GREATER
     /// <summary>
@@ -127,7 +125,144 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
         get => _frozenDictionary.Comparer;
     }
 
-    #region PublicExtraMethods
+    /// <summary>
+    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.Count"/>
+    /// </summary>
+    public int Count
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _frozenDictionary.Count;
+    }
+
+    /// <summary>
+    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.Keys"/>
+    /// </summary>
+    public ICollection<TKey> Keys
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _frozenDictionary.Keys;
+    }
+
+    /// <summary>
+    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.Values"/>
+    /// </summary>
+    public ICollection<TValue> Values
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _frozenDictionary.Values;
+    }
+
+    bool ICollection<KeyValuePair<TKey, TValue>>.IsReadOnly => false;
+
+    bool ICollection.IsSynchronized => true;
+
+    object ICollection.SyncRoot => this;
+
+    bool IDictionary.IsFixedSize => false;
+
+    bool IDictionary.IsReadOnly => false;
+
+    ICollection IDictionary.Keys
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _frozenDictionary.Keys;
+    }
+
+    ICollection IDictionary.Values
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _frozenDictionary.Values;
+    }
+
+    IEnumerable<TKey> IReadOnlyDictionary<TKey, TValue>.Keys
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _frozenDictionary.Keys;
+    }
+
+    IEnumerable<TValue> IReadOnlyDictionary<TKey, TValue>.Values
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _frozenDictionary.Values;
+    }
+
+    /// <summary>
+    /// <inheritdoc path="/summary"/>
+    /// </summary>
+    /// <param name="key"><inheritdoc path="/param[@name='key']/node()"/></param>
+    /// <returns><inheritdoc path="/returns/node()"/></returns>
+    /// <exception cref="ArgumentNullException">The key is null.</exception>
+    public TValue this[TKey key]
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get
+        {
+            return _frozenDictionary[key];
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(key);
+
+            lock (_lock)
+            {
+                if (_dictionary.TryGetValue(key, out var existing))
+                {
+                    if (EqualityComparer<TValue>.Default.Equals(existing, value))
+                    {
+                        return;
+                    }
+
+                    _dictionary[key] = value;
+                }
+                else
+                {
+                    _dictionary.Add(key, value);
+                }
+
+                Freeze();
+            }
+        }
+    }
+
+    object? IDictionary.this[object key]
+    {
+        get
+        {
+            if (IsCompatibleKey(key))
+            {
+                return _frozenDictionary.TryGetValue((TKey)key, out var value) ? value : null;
+            }
+
+            return null;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(key);
+            if (value == null && typeof(TValue).IsValueType && Nullable.GetUnderlyingType(typeof(TValue)) == null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            try
+            {
+                TKey tempKey = (TKey)key;
+                try
+                {
+                    this[tempKey] = (TValue)value!;
+                }
+                catch (InvalidCastException)
+                {
+                    throw new ArgumentException(value!.ToString(), typeof(TValue).FullName);
+                }
+            }
+            catch (InvalidCastException)
+            {
+                throw new ArgumentException(key.ToString(), typeof(TKey).FullName);
+            }
+        }
+    }
 
     /// <summary>
     /// Adds multiple entries to the <see cref="ReadHeavyDictionary{TKey, TValue}"/> in a more optimal way than multiple <see cref="ReadHeavyDictionary{TKey, TValue}.Add(TKey, TValue)"/> calls.
@@ -255,13 +390,10 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.GetValueRefOrNullRef(TKey)" path="/returns/node()"/></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ref readonly TValue GetValueRefOrNullRef(TKey key) => ref _frozenDictionary.GetValueRefOrNullRef(key);
-    #endregion
-
-    #region HelperMethods
 
     private void Freeze()
     {
-        var frozen = (_isComparerSet)
+        var frozen = _isComparerSet
             ? _dictionary.ToFrozenDictionary(_comparer)
             : _dictionary.ToFrozenDictionary();
 
@@ -269,20 +401,6 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     }
 
     private static bool IsCompatibleKey(object key) => key == null ? throw new ArgumentNullException(nameof(key)) : key is TKey;
-    #endregion
-
-    #region ICollection<KeyValuePair<TKey, TValue>>
-
-    /// <summary>
-    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.Count"/>
-    /// </summary>
-    public int Count
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _frozenDictionary.Count;
-    }
-
-    bool ICollection<KeyValuePair<TKey, TValue>>.IsReadOnly => false;
 
     void ICollection<KeyValuePair<TKey, TValue>>.Add(KeyValuePair<TKey, TValue> item)
     {
@@ -355,9 +473,6 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     IEnumerator IEnumerable.GetEnumerator() => _frozenDictionary.GetEnumerator();
-    #endregion
-
-    #region IDictionary<TKey, TValue>
 
     /// <summary>
     /// <inheritdoc cref="Dictionary{TKey, TValue}.Add(TKey, TValue)"/>
@@ -391,143 +506,8 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     /// <returns><inheritdoc cref="FrozenDictionary{TKey, TValue}.TryGetValue(TKey, out TValue)" path="/returns/node()"/></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool TryGetValue(TKey key, [MaybeNullWhen(false)] out TValue value) => _frozenDictionary.TryGetValue(key, out value);
-    #endregion
-
-    #region IReadOnlyDictionary<TKey, TValue>
-
-    /// <summary>
-    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.Keys"/>
-    /// </summary>
-    public ICollection<TKey> Keys
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _frozenDictionary.Keys;
-    }
-
-    /// <summary>
-    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.Values"/>
-    /// </summary>
-    public ICollection<TValue> Values
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _frozenDictionary.Values;
-    }
-
-    IEnumerable<TKey> IReadOnlyDictionary<TKey, TValue>.Keys
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _frozenDictionary.Keys;
-    }
-
-    IEnumerable<TValue> IReadOnlyDictionary<TKey, TValue>.Values
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _frozenDictionary.Values;
-    }
-
-    /// <summary>
-    /// <inheritdoc path="/summary"/>
-    /// </summary>
-    /// <param name="key"><inheritdoc path="/param[@name='key']/node()"/></param>
-    /// <returns><inheritdoc path="/returns/node()"/></returns>
-    /// <exception cref="ArgumentNullException">The key is null.</exception>
-    public TValue this[TKey key]
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get
-        {
-            return _frozenDictionary[key];
-        }
-
-        set
-        {
-            ArgumentNullException.ThrowIfNull(key);
-
-            lock (_lock)
-            {
-                if (_dictionary.TryGetValue(key, out var existing))
-                {
-                    if (EqualityComparer<TValue>.Default.Equals(existing, value))
-                    {
-                        return;
-                    }
-
-                    _dictionary[key] = value;
-                }
-                else
-                {
-                    _dictionary.Add(key, value);
-                }
-
-                Freeze();
-            }
-        }
-    }
-    #endregion
-
-    #region ICollection
-    bool ICollection.IsSynchronized => true;
-
-    object ICollection.SyncRoot => this;
 
     void ICollection.CopyTo(Array array, int index) => ((IDictionary)_frozenDictionary).CopyTo(array, index);
-    #endregion
-
-    #region IDictionary
-    bool IDictionary.IsFixedSize => false;
-
-    bool IDictionary.IsReadOnly => false;
-
-    ICollection IDictionary.Keys
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _frozenDictionary.Keys;
-    }
-
-    ICollection IDictionary.Values
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _frozenDictionary.Values;
-    }
-
-    object? IDictionary.this[object key]
-    {
-        get
-        {
-            if (IsCompatibleKey(key))
-            {
-                return _frozenDictionary.TryGetValue((TKey)key, out var value) ? value : null;
-            }
-
-            return null;
-        }
-
-        set
-        {
-            ArgumentNullException.ThrowIfNull(key);
-            if (value == null && typeof(TValue).IsValueType && Nullable.GetUnderlyingType(typeof(TValue)) == null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
-
-            try
-            {
-                TKey tempKey = (TKey)key;
-                try
-                {
-                    this[tempKey] = (TValue)value!;
-                }
-                catch (InvalidCastException)
-                {
-                    throw new ArgumentException(value!.ToString(), typeof(TValue).FullName);
-                }
-            }
-            catch (InvalidCastException)
-            {
-                throw new ArgumentException(key.ToString(), typeof(TKey).FullName);
-            }
-        }
-    }
 
     void IDictionary.Add(object key, object? value)
     {
@@ -570,9 +550,6 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
             Remove((TKey)key);
         }
     }
-    #endregion
-
-    #region ISerializable
 
     /// <summary>
     /// <inheritdoc path="/summary"/>
@@ -584,9 +561,6 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     [EditorBrowsable(EditorBrowsableState.Never)]
 #endif
     public void GetObjectData(SerializationInfo info, StreamingContext context) => _dictionary.GetObjectData(info, context);
-    #endregion
-
-    #region IDeserializationCallback
 
     /// <summary>
     /// <inheritdoc path="/summary"/>
@@ -600,5 +574,4 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
             Freeze();
         }
     }
-    #endregion
 }

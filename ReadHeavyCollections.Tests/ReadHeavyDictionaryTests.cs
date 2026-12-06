@@ -596,7 +596,7 @@ public class ReadHeavyDictionaryTests
     public void IDictionary_IndexerSet_ShouldThrowForNullValueOnValueType()
     {
         IDictionary dict = new ReadHeavyDictionary<string, int>();
-        Action act = () => dict["foo"] = null!;
+        Action act = () => dict["foo"] = null;
         act.Should().Throw<ArgumentNullException>();
     }
 
@@ -605,7 +605,7 @@ public class ReadHeavyDictionaryTests
     {
         IDictionary dict = new ReadHeavyDictionary<string, string>
         {
-            ["foo"] = null
+            ["foo"] = null!
         };
         dict["foo"].Should().BeNull();
     }
