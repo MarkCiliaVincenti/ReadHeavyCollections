@@ -21,8 +21,8 @@ public static class ReadHeavySet
         => source.ToArray().ToReadHeavySet();
 
     /// <summary>Creates a <see cref="ReadHeavySet{T}"/> with the specified values.</summary>
-    /// <param name="source">The values to use to populate the set.</param>
     /// <param name="equalityComparer">The comparer implementation to use to compare values for equality. If null, <see cref="EqualityComparer{T}.Default"/> is used.</param>
+    /// <param name="source">The values to use to populate the set.</param>
     /// <typeparam name="T">The type of the values in the set.</typeparam>
     /// <returns>A ReadHeavy set.</returns>
     public static ReadHeavySet<T> Create<T>(IEqualityComparer<T>? equalityComparer, params ReadOnlySpan<T> source)

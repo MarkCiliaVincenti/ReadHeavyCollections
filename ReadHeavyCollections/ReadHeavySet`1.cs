@@ -197,9 +197,9 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.Add(T)"/>
+    /// <inheritdoc cref="HashSet{T}.Add(T)" path="/summary"/>
     /// </summary>
-    /// <param name="item"></param>
+    /// <param name="item"><inheritdoc cref="HashSet{T}.Add(T)" path="/param[@name='item']/node()"/></param>
     void ICollection<T>.Add(T item) => Add(item);
 
     /// <summary>
@@ -227,10 +227,10 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     public bool Contains(T item) => _frozenSet.Contains(item);
 
     /// <summary>
-    /// <inheritdoc cref="FrozenSet{T}.CopyTo(T[], int)"/>
+    /// <inheritdoc cref="FrozenSet{T}.CopyTo(T[], int)" path="/summary"/>
     /// </summary>
-    /// <param name="array"></param>
-    /// <param name="arrayIndex"></param>
+    /// <param name="array"><inheritdoc cref="FrozenSet{T}.CopyTo(T[], int)" path="/param[@name='array']/node()"/></param>
+    /// <param name="arrayIndex"><inheritdoc cref="FrozenSet{T}.CopyTo(T[], int)" path="/param[@name='arrayIndex']/node()"/></param>
     public void CopyTo(T[] array, int arrayIndex) => _frozenSet.CopyTo(array, arrayIndex);
 
     /// <summary>
@@ -281,9 +281,9 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.ExceptWith(IEnumerable{T})"/>
+    /// <inheritdoc cref="HashSet{T}.ExceptWith(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
+    /// <param name="other"><inheritdoc cref="HashSet{T}.ExceptWith(IEnumerable{T})" path="/param[@name='other']/node()"/></param>
     public void ExceptWith(IEnumerable<T> other)
     {
         lock (_lock)
@@ -294,9 +294,9 @@ public sealed class ReadHeavySet<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
     }
 
     /// <summary>
-    /// <inheritdoc cref="HashSet{T}.IntersectWith(IEnumerable{T})"/>
+    /// <inheritdoc cref="HashSet{T}.IntersectWith(IEnumerable{T})" path="/summary"/>
     /// </summary>
-    /// <param name="other"></param>
+    /// <param name="other"><inheritdoc cref="HashSet{T}.IntersectWith(IEnumerable{T})" path="/param[@name='other']/node()"/></param>
     public void IntersectWith(IEnumerable<T> other)
     {
         lock (_lock)

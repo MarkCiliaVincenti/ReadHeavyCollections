@@ -309,17 +309,17 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     public bool Contains(KeyValuePair<TKey, TValue> item) => _frozenDictionary.Contains(item);
 
     /// <summary>
-    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.CopyTo(KeyValuePair{TKey, TValue}[], int)"/>
+    /// <inheritdoc cref="FrozenDictionary{TKey, TValue}.CopyTo(KeyValuePair{TKey, TValue}[], int)" path="/summary"/>
     /// </summary>
-    /// <param name="array"></param>
-    /// <param name="arrayIndex"></param>
+    /// <param name="array"><inheritdoc cref="FrozenDictionary{TKey, TValue}.CopyTo(KeyValuePair{TKey, TValue}[], int)" path="/param[@name='array']/node()"/></param>
+    /// <param name="arrayIndex"><inheritdoc cref="FrozenDictionary{TKey, TValue}.CopyTo(KeyValuePair{TKey, TValue}[], int)" path="/param[@name='arrayIndex']/node()"/></param>
     public void CopyTo(KeyValuePair<TKey, TValue>[] array, int arrayIndex) => _frozenDictionary.CopyTo(array, arrayIndex);
 
     /// <summary>
-    /// <inheritdoc cref="Dictionary{TKey, TValue}.Remove(TKey)"/>
+    /// <inheritdoc cref="Dictionary{TKey, TValue}.Remove(TKey)" path="/summary"/>
     /// </summary>
-    /// <param name="key"></param>
-    /// <returns></returns>
+    /// <param name="key"><inheritdoc cref="Dictionary{TKey, TValue}.Remove(TKey)" path="/param[@name='key']/node()"/></param>
+    /// <returns><inheritdoc cref="Dictionary{TKey, TValue}.Remove(TKey)" path="/returns/node()"/></returns>
     public bool Remove(TKey key)
     {
         lock (_lock)
