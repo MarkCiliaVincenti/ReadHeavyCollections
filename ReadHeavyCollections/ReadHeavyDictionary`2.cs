@@ -214,7 +214,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     /// </summary>
     /// <param name="capacity"><inheritdoc cref="Dictionary{TKey, TValue}.EnsureCapacity(int)"/></param>
     /// <returns>The current capacity of the <see cref="ReadHeavyDictionary{TKey, TValue}"/>.</returns>
-    /// <exception cref="ArgumentOutOfRangeException" />
+    /// <exception cref="ArgumentOutOfRangeException">The capacity is less than zero.</exception>
     public int EnsureCapacity(int capacity) => _dictionary.EnsureCapacity(capacity);
 
     /// <summary>
@@ -353,8 +353,8 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     /// </summary>
     /// <param name="key">The key for the item to add.</param>
     /// <param name="value">The value for the item to add.</param>
-    /// <exception cref="ArgumentNullException" />
-    /// <exception cref="ArgumentException" />
+    /// <exception cref="ArgumentNullException">The key is null.</exception>
+    /// <exception cref="ArgumentException">The dictionary already contains the key.</exception>
     public void Add(TKey key, TValue value)
     {
         lock (_lock)
@@ -418,7 +418,7 @@ public sealed class ReadHeavyDictionary<TKey, TValue> : ICollection<KeyValuePair
     /// </summary>
     /// <param name="key"><inheritdoc /></param>
     /// <returns><inheritdoc /></returns>
-    /// <exception cref="ArgumentNullException"></exception>
+    /// <exception cref="ArgumentNullException">The key is null.</exception>
     public TValue this[TKey key]
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
