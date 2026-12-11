@@ -20,7 +20,7 @@ max_line_length = off
 indent_size = 2
 
 # XML indentation
-[*.{csproj,xml,props,targets,json}]
+[*.{csproj,props,slnx,targets,xml,json}]
 indent_size = 2
 
 ###############################

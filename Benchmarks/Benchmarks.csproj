@@ -1,27 +1,28 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<OutputType>Exe</OutputType>
-		<TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
-		<ImplicitUsings>enable</ImplicitUsings>
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
     <NoWarn>$(NoWarn);CS0649;CA5394;CA1515;SA0001</NoWarn>
-	</PropertyGroup>
+  </PropertyGroup>
 
-	<ItemGroup>
-	  <Compile Remove="Benchmarks.cs" />
-	</ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Benchmarks.cs" />
+  </ItemGroup>
 
-	<ItemGroup>
-	  <PackageReference Include="BenchmarkDotNet" />
-	  <PackageReference Include="System.Collections.Immutable" />
-	</ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <PackageReference Include="System.Collections.Immutable" />
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
 
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-		<Optimize>true</Optimize>
-	</PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <Optimize>true</Optimize>
+  </PropertyGroup>
 
-	<ItemGroup>
-	  <ProjectReference Include="..\ReadHeavyCollections\ReadHeavyCollections.csproj" />
-	</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ReadHeavyCollections\ReadHeavyCollections.csproj" />
+  </ItemGroup>
 
 </Project>

@@ -334,6 +334,23 @@ public class ReadHeavyDictionaryTests
     }
 
     [Fact]
+    public void GetObjectData_ShouldSerializeEntriesAndComparer()
+    {
+        var dict = new ReadHeavyDictionary<string, int>(StringComparer.OrdinalIgnoreCase) { ["a"] = 1 };
+#pragma warning disable SYSLIB0050 // Test the legacy serialization contract.
+        var info = new SerializationInfo(dict.GetType(), new FormatterConverter());
+#pragma warning restore SYSLIB0050
+#pragma warning disable SYSLIB0051 // Test the legacy serialization contract.
+        dict.GetObjectData(info, default);
+#pragma warning restore SYSLIB0051
+
+        var entries = (KeyValuePair<string, int>[])info.GetValue("KeyValuePairs", typeof(KeyValuePair<string, int>[]))!;
+        entries.Should().ContainSingle().Which.Should().Be(new KeyValuePair<string, int>("a", 1));
+        var comparer = (IEqualityComparer<string>)info.GetValue("Comparer", typeof(IEqualityComparer<string>))!;
+        comparer.Equals("a", "A").Should().BeTrue();
+    }
+
+    [Fact]
     public void ToReadHeavyDictionary_ShouldReturnExpectedValue()
     {
         var dict = new Dictionary<string, int>
@@ -386,10 +403,8 @@ public class ReadHeavyDictionaryTests
     [Fact]
     public void IDictionary_Interface_ShouldBehaveCorrectly()
     {
-        IDictionary dict = new ReadHeavyDictionary<string, int>
-        {
-            { "foo", 123 }
-        };
+        IDictionary dict = new ReadHeavyDictionary<string, int>();
+        dict.Add("foo", 123);
         dict.Contains("foo").Should().BeTrue();
         dict["foo"].Should().Be(123);
         dict.Remove("foo");
@@ -666,10 +681,9 @@ public class ReadHeavyDictionaryTests
     [Fact]
     public void IndexerSet_ShouldAllowNull_ForNullableValueType()
     {
-        var dict = new ReadHeavyDictionary<string, int?>
-        {
-            ["foo"] = null
-        };
+        IDictionary dict = new ReadHeavyDictionary<string, int?>();
+        dict["foo"] = null;
+        dict.Contains("foo").Should().BeTrue();
         dict["foo"].Should().BeNull();
     }
 

@@ -2,6 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Collections;
+using System.Runtime.Serialization;
 using FluentAssertions;
 using Xunit;
 
@@ -193,10 +194,8 @@ public class ReadHeavySetTests
     [Fact]
     public void ICollectionT_Add_ShouldAddItem()
     {
-        ICollection<int> set = new ReadHeavySet<int>
-        {
-            123
-        };
+        ICollection<int> set = new ReadHeavySet<int>();
+        set.Add(123);
         set.Should().Contain(123);
     }
 
@@ -304,6 +303,23 @@ public class ReadHeavySetTests
         set.OnDeserialization(null);
         set.Should().Contain(1);
         set.Should().Contain(2);
+    }
+
+    [Fact]
+    public void GetObjectData_ShouldSerializeElementsAndComparer()
+    {
+        var set = new ReadHeavySet<string>(StringComparer.OrdinalIgnoreCase) { "a" };
+#pragma warning disable SYSLIB0050 // Test the legacy serialization contract.
+        var info = new SerializationInfo(set.GetType(), new FormatterConverter());
+#pragma warning restore SYSLIB0050
+#pragma warning disable SYSLIB0051 // Test the legacy serialization contract.
+        set.GetObjectData(info, default);
+#pragma warning restore SYSLIB0051
+
+        var elements = (string[])info.GetValue("Elements", typeof(string[]))!;
+        elements.Should().Equal("a");
+        var comparer = (IEqualityComparer<string>)info.GetValue("Comparer", typeof(IEqualityComparer<string>))!;
+        comparer.Equals("a", "A").Should().BeTrue();
     }
 
     [Fact]
